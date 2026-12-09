@@ -2,21 +2,21 @@
 """Build jtgraphic.net's generated files from their one source each.
 
 Sources (edit these, never the outputs):
-  resume.md          -> resume/index.html  (the resume; also served raw at /resume.md)
-  SOCIALS (below)    -> the icon row in index.html (between the BUILD markers),
-                        index.md, llms.txt, and the resume's JSON-LD sameAs
+  about.md          -> about/index.html (also served raw at /about.md)
+  SOCIALS (below)   -> index.html, index.md, llms.txt, the about page's JSON-LD
 
-Markdown twins (/resume.md, /index.md) and /llms.txt follow the
-"Markdown for Agents" idea: an AI agent can read the same content as clean
-Markdown, found via <link rel="alternate" type="text/markdown"> and llms.txt.
-GitHub Pages can't negotiate on the Accept header, so the twins live at
-their own URLs.
+Outputs: index.html, index.md, about/index.html, resume/index.html (a redirect
+to /about/, kept so old links work), llms.txt.
+
+Markdown for Agents: every page has a Markdown twin (/index.md, /about.md),
+announced with <link rel="alternate" type="text/markdown">, and /llms.txt
+indexes them. GitHub Pages can't negotiate on the Accept header, so the twins
+live at their own URLs.
 
 Run: python3 tools/build.py   (needs the 'markdown' package)
 """
 import html
 import json
-import re
 from datetime import date
 from pathlib import Path
 
@@ -24,11 +24,13 @@ import markdown
 
 ROOT = Path(__file__).resolve().parent.parent
 SITE = "https://jtgraphic.net"
+NAME = "James Thompson"
+TAGLINE = "AI automation and integration engineer and six-time founder"
 
 # (label, url, icon file under images/)
 SOCIALS = [
     ("Facebook", "https://www.facebook.com/jtgraphic", "facebook.png"),
-    ("X (Twitter)", "https://x.com/jtgraphic", "twitter.png"),
+    ("X", "https://x.com/jtgraphic", "x.svg"),
     ("Instagram", "https://www.instagram.com/jtgraphic", "instagram.png"),
     ("Threads", "https://www.threads.net/@jtgraphic", "threads.svg"),
     ("GitHub", "https://github.com/jtgraphic", "github.png"),
@@ -36,110 +38,141 @@ SOCIALS = [
     ("Upwork", "https://www.upwork.com/freelancers/~012eb8dc64c1589c94", "upwork.svg"),
     ("YouTube", "https://www.youtube.com/@jtgraphic", "youtube.svg"),
     ("Twitch", "https://www.twitch.tv/jtgraphic", "twitch.svg"),
-    ("Discord: Party People", "https://discord.gg/party", "discord.svg#social-discord"),
+    ("Discord: Party People", "https://discord.gg/party", "discord.svg"),
 ]
 
+E = html.escape
 
-def resume_html(md_text: str) -> str:
-    # nl2br: a line break inside a paragraph stays a line break.
+
+def head(title, description, canonical, md_twin, css):
+    links = "\n".join(f'<link rel="stylesheet" href="{c}">' for c in css)
+    return f"""<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{E(title)}</title>
+<meta name="description" content="{E(description)}">
+<link rel="canonical" href="{canonical}">
+<link rel="alternate" type="text/markdown" href="{md_twin}" title="This page as Markdown">
+<meta property="og:type" content="profile">
+<meta property="og:title" content="{E(title)}">
+<meta property="og:description" content="{E(description)}">
+<meta property="og:url" content="{canonical}">
+<meta name="theme-color" content="#000000">
+{links}"""
+
+
+def build_index():
+    tiles = "\n".join(
+        f'  <li><a href="{u}" rel="me noopener" target="_blank" title="{E(l)}">'
+        f'<img src="/images/{i}" alt="{E(l)}" width="138" height="138"></a></li>'
+        for l, u, i in SOCIALS
+    )
+    page = head(
+        f"{NAME} | jtgraphic",
+        f"{NAME} (jtgraphic): {TAGLINE}. Profiles and about.",
+        f"{SITE}/", "/index.md", ["/css/main.css"],
+    ) + f"""
+</head>
+<body>
+<header>
+<h1 class="wordmark">jtgraphic<span class="visually-hidden">: {NAME}</span></h1>
+</header>
+<main>
+<nav aria-label="Profiles">
+<ul class="profiles">
+{tiles}
+</ul>
+</nav>
+<p class="biglink"><a href="/about/">About</a></p>
+</main>
+</body>
+</html>
+"""
+    (ROOT / "index.html").write_text(page)
+
+
+def build_about(md_text):
     body = markdown.markdown(md_text, extensions=["sane_lists", "nl2br"])
     person = {
         "@context": "https://schema.org",
         "@type": "Person",
-        "name": "James Thompson",
+        "name": NAME,
         "alternateName": "jtgraphic",
         "jobTitle": "AI Automation & Integration Engineer",
-        "url": f"{SITE}/resume/",
+        "url": f"{SITE}/about/",
         "address": {"@type": "PostalAddress", "addressRegion": "MA", "addressCountry": "US"},
         "alumniOf": {"@type": "CollegeOrUniversity", "name": "Johnson State College"},
         "knowsAbout": ["AI agents", "Claude", "Automation", "API integration",
                        "Google Apps Script", "Node.js", "PHP", "Python", "AWS"],
         "sameAs": [u for _, u, _ in SOCIALS],
     }
-    built = date.today().isoformat()
-    return f"""<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>James Thompson: Resume | jtgraphic</title>
-<meta name="description" content="James Thompson: AI automation and integration engineer, six-time founder. Claude agents, Apps Script, APIs, Node.js, PHP, Python, AWS.">
-<link rel="canonical" href="{SITE}/resume/">
-<link rel="alternate" type="text/markdown" href="/resume.md" title="This resume as Markdown">
-<link href="/css/main.css" rel="stylesheet" type="text/css">
-<link href="/css/resume.css" rel="stylesheet" type="text/css">
+    page = head(
+        f"About {NAME} | jtgraphic",
+        f"{NAME}: {TAGLINE}. Claude agents, Apps Script, APIs, Node.js, PHP, Python, AWS.",
+        f"{SITE}/about/", "/about.md", ["/css/main.css", "/css/about.css"],
+    ) + f"""
 <script type="application/ld+json">
 {json.dumps(person, indent=1)}
 </script>
 </head>
-<body class="resume">
-<header class="top"><a href="/">jtgraphic</a></header>
+<body class="about">
+<header><p class="wordmark"><a href="/">jtgraphic</a></p></header>
 <main>
 {body}
 </main>
-<footer>Updated {built} · Also as <a href="/resume.md">Markdown</a> · <a href="/llms.txt">llms.txt</a></footer>
+<footer>Updated {date.today().isoformat()} · Also as <a href="/about.md">Markdown</a> · <a href="/llms.txt">llms.txt</a></footer>
 </body>
 </html>
 """
+    (ROOT / "about").mkdir(exist_ok=True)
+    (ROOT / "about" / "index.html").write_text(page)
 
 
-def icon_row() -> str:
-    out = []
-    for label, url, icon in SOCIALS:
-        out.append(
-            f'<a class="site" href="{url}" target="_blank" rel="me noopener" title="{html.escape(label)}">'
-            f'<img src="images/{icon}" alt="{html.escape(label)}" /></a>'
-        )
-    # No whitespace between tiles (inline-block gaps).
-    return "      " + "<!--\n      -->".join(out)
-
-
-def build_index():
-    p = ROOT / "index.html"
-    s = p.read_text()
-    new = re.sub(
-        r"(<!-- BUILD:socials -->).*?(<!-- /BUILD:socials -->)",
-        lambda m: m.group(1) + "\n" + icon_row() + "\n      " + m.group(2),
-        s, flags=re.S,
-    )
-    if new == s and "BUILD:socials" not in s:
-        raise SystemExit("index.html has no BUILD:socials markers")
-    p.write_text(new)
+def build_resume_redirect():
+    (ROOT / "resume").mkdir(exist_ok=True)
+    (ROOT / "resume" / "index.html").write_text(f"""<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Moved to About | jtgraphic</title>
+<link rel="canonical" href="{SITE}/about/">
+<meta name="robots" content="noindex">
+<meta http-equiv="refresh" content="0; url=/about/">
+</head>
+<body><p>This page moved to <a href="/about/">/about/</a>.</p></body>
+</html>
+""")
 
 
 def build_index_md():
-    lines = ["# jtgraphic", "", "James Thompson's home on the web.", "",
-             f"- [Resume]({SITE}/resume/) ([Markdown]({SITE}/resume.md))"]
-    lines += [f"- [{label}]({url})" for label, url, _ in SOCIALS]
+    lines = ["# jtgraphic", "", f"{NAME}'s home on the web: {TAGLINE}.", "",
+             f"- [About]({SITE}/about/) ([Markdown]({SITE}/about.md))"]
+    lines += [f"- [{l}]({u})" for l, u, _ in SOCIALS]
     (ROOT / "index.md").write_text("\n".join(lines) + "\n")
 
 
 def build_llms():
     lines = [
-        "# jtgraphic.net",
-        "",
-        "> Personal site of James Thompson (jtgraphic): AI automation and integration engineer and six-time founder.",
-        "",
-        "## Pages",
-        "",
-        f"- [Resume]({SITE}/resume.md): experience, skills and education, in Markdown (HTML at {SITE}/resume/)",
-        f"- [Home]({SITE}/index.md): links to every profile",
-        "",
-        "## Profiles",
-        "",
+        "# jtgraphic.net", "",
+        f"> Personal site of {NAME} (jtgraphic): {TAGLINE}.", "",
+        "## Pages", "",
+        f"- [About]({SITE}/about.md): who he is, what he does, experience, skills and education, in Markdown (HTML at {SITE}/about/)",
+        f"- [Home]({SITE}/index.md): links to every profile", "",
+        "## Profiles", "",
     ]
-    lines += [f"- [{label}]({url})" for label, url, _ in SOCIALS]
+    lines += [f"- [{l}]({u})" for l, u, _ in SOCIALS]
     (ROOT / "llms.txt").write_text("\n".join(lines) + "\n")
 
 
 def main():
-    md_text = (ROOT / "resume.md").read_text()
-    (ROOT / "resume").mkdir(exist_ok=True)
-    (ROOT / "resume" / "index.html").write_text(resume_html(md_text))
     build_index()
+    build_about((ROOT / "about.md").read_text())
+    build_resume_redirect()
     build_index_md()
     build_llms()
-    print("built: resume/index.html, index.html socials, index.md, llms.txt")
+    print("built: index.html, about/index.html, resume/ redirect, index.md, llms.txt")
 
 
 if __name__ == "__main__":

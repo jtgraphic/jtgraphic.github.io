@@ -1,98 +1,157 @@
-* {
-  margin: 0px;
-  padding: 0px;
-  font-family: calibri, helvetica, arial, "sans serif";
-  font-weight: 100;
-}
+/* jtgraphic.net: shared look (home, about, neat). */
 
 @font-face {
-  font-family: daftlabs;
-  src:
-  url('../css/avenir_next_ul.ttf') format('truetype'),
-  url('../css/avenir_next_ul.woff') format('woff')
-  ;
+  font-family: "Avenir Next UL";
+  src: url("avenir_next_ul.woff") format("woff"),
+       url("avenir_next_ul.ttf") format("truetype");
+  font-weight: 100;
   font-style: normal;
+  font-display: swap;
 }
+
+:root {
+  --bg: #000;
+  --fg: #fff;
+  --muted: #9a9a9a;
+  --brand: #772266;
+  --brand-hover: #993377;
+  --accent: #e07ac8;
+  --display: "Avenir Next UL", "Avenir Next", "Helvetica Neue", sans-serif;
+  --text: "Avenir Next", Calibri, "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --tile: 138px;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
 
 body {
-  background: black;
-  color: white;
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--text);
+  font-weight: 300;
+  line-height: 1.5;
 }
 
-h1 {
-  font-family: daftlabs, Calligraffitti;
-  text-align: center;
-  margin-top: 50px;
-  margin-bottom: 50px;
-  margin-left: 15pt;
-  font-size: 96pt;
+img { max-width: 100%; height: auto; }
+
+a { color: var(--accent); }
+
+:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+
+/* The wordmark */
+.wordmark {
+  font-family: var(--display);
   font-weight: 100;
-  letter-spacing: 15pt;
+  text-align: center;
+  font-size: clamp(36pt, 11vw, 96pt);
+  letter-spacing: 0.16em;
+  margin: 50px 0 40px;
+  padding-left: 0.16em; /* letter-spacing trails the last letter; keep it centered */
+  line-height: 1.1;
 }
 
-label {
-  margin-top: 2px;
-  line-height: 25px;
+.wordmark a { color: inherit; text-decoration: none; }
+
+/* Profile tiles */
+.profiles {
+  list-style: none;
+  margin: 0 auto;
+  padding: 0 10px;
+  max-width: calc(5 * (var(--tile) + 10px) + 20px);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
 }
 
-select {
-  position: relative;
-  top: -3px;
+.profiles a {
+  display: block;
+  width: var(--tile);
+  height: var(--tile);
+  background: var(--brand);
+  transition: background-color 0.15s ease, transform 0.15s ease;
 }
 
-img {
-  width: 138px;
-  height: 138px;
+.profiles a:hover,
+.profiles a:focus-visible {
+  background: var(--brand-hover);
+  transform: translateY(-2px);
 }
 
-p {
-  margin: 10px 0px;
+.profiles img {
+  display: block;
+  width: 100%;
+  height: 100%;
 }
 
-.site {
-  margin: 5px;
-  padding: 5px;
-  background: #772266;
-  width: 138px;
-  display: inline-block;
+@media (max-width: 480px) {
+  :root { --tile: 96px; }
 }
 
-.site:hover {
-  background: #993377;
+/* Big text link under the tiles */
+.biglink {
+  text-align: center;
+  margin: 36px 0 60px;
+}
+
+.biglink a {
+  font-family: var(--display);
+  font-weight: 100;
+  color: var(--fg);
+  font-size: 28pt;
+  letter-spacing: 0.3em;
+  padding-left: 0.3em;
+  text-decoration: none;
+  border-bottom: 2px solid var(--brand);
+  transition: border-color 0.15s ease;
+}
+
+.biglink a:hover,
+.biglink a:focus-visible { border-bottom-color: var(--accent); }
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* neat.html (shirt page) */
+h1 {
+  font-family: var(--display);
+  font-weight: 100;
+  text-align: center;
+  font-size: clamp(36pt, 11vw, 96pt);
+  letter-spacing: 0.16em;
+  margin: 50px 0;
 }
 
 .well {
-  background-color: #222222;
+  background-color: #222;
   width: 300px;
+  max-width: calc(100% - 20px);
   padding: 10px;
-  border: 1px solid #444444;
+  border: 1px solid #444;
   border-radius: 3px;
   margin: 10px auto;
 }
 
-.text-center {
-  text-align: center;
-}
+.well h2 { margin: 0; font-weight: 300; }
 
-@media (max-width: 800px) {
-  h1 {
-    font-size: 36pt;
-  }
-}
+.text-center { text-align: center; }
 
-.resume-link {
-  margin: 30px 0;
-}
+label { line-height: 25px; }
 
-.resume-link a {
-  font-family: daftlabs, Calligraffitti;
-  color: white;
-  font-size: 28pt;
-  letter-spacing: 8pt;
-  text-decoration: none;
-  border-bottom: 2px solid #772266;
-}
+select { position: relative; top: -3px; }
 
-.resume-link a:hover {
-  border-bottom-color: #993377;
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; }
+  .profiles a:hover, .profiles a:focus-visible { transform: none; }
 }

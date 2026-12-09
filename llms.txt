@@ -4,13 +4,13 @@
 
 ## Pages
 
-- [Resume](https://jtgraphic.net/resume.md): experience, skills and education, in Markdown (HTML at https://jtgraphic.net/resume/)
+- [About](https://jtgraphic.net/about.md): who he is, what he does, experience, skills and education, in Markdown (HTML at https://jtgraphic.net/about/)
 - [Home](https://jtgraphic.net/index.md): links to every profile
 
 ## Profiles
 
 - [Facebook](https://www.facebook.com/jtgraphic)
-- [X (Twitter)](https://x.com/jtgraphic)
+- [X](https://x.com/jtgraphic)
 - [Instagram](https://www.instagram.com/jtgraphic)
 - [Threads](https://www.threads.net/@jtgraphic)
 - [GitHub](https://github.com/jtgraphic)

@@ -3,8 +3,6 @@
 **AI Automation & Integration Engineer** · Claude agents, Apps Script, APIs
 Massachusetts, US · Eastern time · [jtgraphic.net](https://jtgraphic.net/) · [Upwork](https://www.upwork.com/freelancers/~012eb8dc64c1589c94) · [LinkedIn](https://www.linkedin.com/in/jtgraphic) · [GitHub](https://github.com/jtgraphic)
 
-## Summary
-
 I build AI automations and API integrations that take routine work off a team's plate, and I keep the web apps they already run healthy. Hands-on full-stack engineer and six-time founder with 20+ years of code: JavaScript/Node.js, PHP, Python, SQL and AWS. Clear scope, a written fixed price or estimate up front, and early warning if anything looks off.
 
 ## What I do

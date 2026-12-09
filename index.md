@@ -1,10 +1,10 @@
 # jtgraphic
 
-James Thompson's home on the web.
+James Thompson's home on the web: AI automation and integration engineer and six-time founder.
 
-- [Resume](https://jtgraphic.net/resume/) ([Markdown](https://jtgraphic.net/resume.md))
+- [About](https://jtgraphic.net/about/) ([Markdown](https://jtgraphic.net/about.md))
 - [Facebook](https://www.facebook.com/jtgraphic)
-- [X (Twitter)](https://x.com/jtgraphic)
+- [X](https://x.com/jtgraphic)
 - [Instagram](https://www.instagram.com/jtgraphic)
 - [Threads](https://www.threads.net/@jtgraphic)
 - [GitHub](https://github.com/jtgraphic)
