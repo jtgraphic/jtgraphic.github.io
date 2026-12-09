@@ -1,0 +1,59 @@
+# James Thompson
+
+**AI Automation & Integration Engineer** · Claude agents, Apps Script, APIs
+Massachusetts, US · Eastern time · [jtgraphic.net](https://jtgraphic.net/) · [Upwork](https://www.upwork.com/freelancers/~012eb8dc64c1589c94) · [LinkedIn](https://www.linkedin.com/in/jtgraphic) · [GitHub](https://github.com/jtgraphic)
+
+## Summary
+
+I build AI automations and API integrations that take routine work off a team's plate, and I keep the web apps they already run healthy. Hands-on full-stack engineer and six-time founder with 20+ years of code: JavaScript/Node.js, PHP, Python, SQL and AWS. Clear scope, a written fixed price or estimate up front, and early warning if anything looks off.
+
+## What I do
+
+- **AI agents and automation.** I build and run Claude-based agent setups every day, with rules enforced by hooks, checks and human approval steps. Intake bots, inbox triage, document processing, approve-before-publish workflows.
+- **Integrations.** Connecting the tools a team already pays for through their APIs: forms to databases, CRMs, Google Workspace, AWS.
+- **Google Workspace automation.** Apps Script tools on Sheets, Drive and Gmail: submission portals, trackers and dashboards with validation and live quality checks.
+- **Upgrades and fixes for existing web apps.** WordPress/PHP and Node.js fixes and framework upgrades, done on a branch with smoke tests and a short written report.
+
+## Experience
+
+### Independent engineer, AI automation and integrations · 2026 to present
+- Build and operate a multi-agent Claude system that runs real daily operations (mail triage, bookkeeping, scheduling, home automation) with hook-enforced rules and human approval before anything irreversible.
+- Take on automation, integration and web-app work for clients through Upwork.
+
+### Architect and lead developer (contract), Grovehub for iLactation · 2020 to 2025
+- Built and ran Grovehub, an online education and conference platform, for five years: conferences in English and Spanish, payments, video, email and continuing-education records, all on AWS.
+
+### Founder and CEO, Bottlespark · Denver, CO · 2017 to 2019
+- Tech platform and agency for gaming creators on YouTube and Twitch: campaign bidding, affiliate tracking (Bottlespark Track) and a creator community.
+- Started inside Daft Labs in 2017, spun out in 2018; backed by the gener8tor accelerator (2019).
+- Spoke on Twitch advertising at Affiliate Summit West and East (2018).
+
+### Co-founder and CEO, Daft Labs · Brooklyn, NY and Burlington, VT · 2013 to 2018
+- Software and product studio that grew from 2 to about 20 people building web, mobile and data-integration products.
+- Clients included Green Mountain Power, Startup Genome and WiredScore. For Green Mountain Power: a grid-operations app (substation and hydro logs, maintenance, shifts) and a product microsite.
+- Led sales and was the public face of the company; point-based statements of work and a 32-hour work week.
+
+### Senior Engineer, Updater · New York, NY · 2012 to 2013
+
+### Senior Systems Engineer, Kohort · Burlington, VT and Brooklyn, NY · 2011 to 2012
+
+### Partner and CTO, New England Landmark Realty · Vermont · 2009 to 2012
+- Built the brokerage's website and MLS search over roughly 16,800 Vermont listings, plus rentals, featured listings and web lead generation.
+
+### Founder and Owner, Acute Technology LLC · Morrisville, VT · 2006 to 2012
+- IT services and custom web applications for Vermont businesses, including Minerva, a snow-guard engineering calculator for Alpine SnowGuards, and a full rebuild of SyracuseListings.
+- Vermont governor's entrepreneur award, 2008.
+
+## Skills
+
+AI agent development · Claude · Automation · API integration · Google Apps Script · Google Sheets · Google Workspace · JavaScript · Node.js · PHP · WordPress · Python · MySQL · Amazon Web Services · Web and software development · Project management · Startup consulting · Business strategy
+
+## Education
+
+**Johnson State College** · Johnson, VT · Bachelor's, Business Management, 2002 to 2007
+Concentrations in programming, accounting, marketing and organizational behavior.
+
+## Community
+
+- Owner of the Party People Discord server (about 2,800 members).
+- Streamed on Twitch as jtgraphic, 2016 to 2020.

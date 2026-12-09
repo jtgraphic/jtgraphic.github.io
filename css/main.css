@@ -79,3 +79,20 @@ p {
     font-size: 36pt;
   }
 }
+
+.resume-link {
+  margin: 30px 0;
+}
+
+.resume-link a {
+  font-family: daftlabs, Calligraffitti;
+  color: white;
+  font-size: 28pt;
+  letter-spacing: 8pt;
+  text-decoration: none;
+  border-bottom: 2px solid #772266;
+}
+
+.resume-link a:hover {
+  border-bottom-color: #993377;
+}

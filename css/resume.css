@@ -1,0 +1,24 @@
+/* Resume page. main.css sets the site look; this makes long text readable. */
+body.resume { background: #111; color: #e8e8e8; }
+body.resume * { font-weight: 300; }
+body.resume strong, body.resume h2, body.resume h3 { font-weight: 600; }
+body.resume .top { text-align: center; padding: 18px 0 0; }
+body.resume .top a { font-family: daftlabs, sans-serif; color: #fff; text-decoration: none; font-size: 22pt; letter-spacing: 6pt; }
+body.resume main { max-width: 760px; margin: 0 auto; padding: 10px 24px 30px; line-height: 1.5; font-size: 16px; }
+body.resume h1 { font-size: 40pt; letter-spacing: 2pt; margin: 20px 0 6px; text-align: left; margin-left: 0; }
+body.resume h2 { font-size: 15pt; text-transform: uppercase; letter-spacing: 2pt; color: #e07ac8; border-bottom: 2px solid #772266; margin: 28px 0 10px; padding-bottom: 4px; }
+body.resume h3 { font-size: 12.5pt; margin: 18px 0 4px; color: #fff; }
+body.resume ul { margin: 4px 0 8px 22px; }
+body.resume li { margin: 3px 0; }
+body.resume a { color: #e07ac8; }
+body.resume footer { max-width: 760px; margin: 0 auto 40px; padding: 0 24px; color: #888; font-size: 13px; }
+body.resume footer a { color: #aaa; }
+@media (max-width: 800px) { body.resume h1 { font-size: 30pt; } }
+@media print {
+  body.resume { background: #fff; color: #000; }
+  body.resume .top, body.resume footer { display: none; }
+  body.resume h1, body.resume h3 { color: #000; }
+  body.resume h2 { color: #772266; }
+  body.resume a { color: #000; text-decoration: none; }
+  body.resume main { max-width: none; padding: 0; font-size: 11pt; }
+}
