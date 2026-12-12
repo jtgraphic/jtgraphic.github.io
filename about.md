@@ -37,6 +37,7 @@ I build AI automations and API integrations that take routine work off a team's 
 
 ### Partner and CTO, New England Landmark Realty · Vermont · 2009 to 2012
 - Built the brokerage's website and MLS search over roughly 16,800 Vermont listings, plus rentals, featured listings and web lead generation.
+- Kept the brokerage's books.
 
 ### Founder and Owner, Acute Technology LLC · Morrisville, VT · 2006 to 2012
 - IT services and custom web applications for Vermont businesses, including Minerva, a snow-guard engineering calculator for Alpine SnowGuards, and a full rebuild of SyracuseListings.
