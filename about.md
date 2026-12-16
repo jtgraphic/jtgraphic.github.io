@@ -33,7 +33,8 @@ I build AI automations and API integrations that take routine work off a team's 
 
 ### Senior Engineer and interim tech lead, Updater · New York, NY · 2012 to 2013
 - One of the first six people at a free change-of-address service for people moving.
-- Led Updater into real estate integrations, using my contacts from New England Landmark Realty. In 2013 the company joined the first class of REach, the National Association of Realtors' tech accelerator.
+- Connected Updater to the real estate industry through my contacts at New England Landmark Realty, which opened the way to its real estate integrations. In 2013 the company joined the first class of REach, the National Association of Realtors' tech accelerator.
+- Used my affiliate marketing background to help bring the product to monetization.
 - Infrastructure architect: moved the company from its own servers and Java to AWS and Ruby, using Chef.
 - Back-end work on external API integrations and email.
 
