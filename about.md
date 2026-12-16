@@ -31,7 +31,11 @@ I build AI automations and API integrations that take routine work off a team's 
 - Clients included Green Mountain Power, Startup Genome and WiredScore. For Green Mountain Power: a grid-operations app (substation and hydro logs, maintenance, shifts) and a product microsite.
 - Led sales and was the public face of the company; point-based statements of work and a 32-hour work week.
 
-### Senior Engineer, Updater · New York, NY · 2012 to 2013
+### Senior Engineer and interim tech lead, Updater · New York, NY · 2012 to 2013
+- One of the first six people at a free change-of-address service for people moving.
+- Led Updater into real estate integrations, using my contacts from New England Landmark Realty. In 2013 the company joined the first class of REach, the National Association of Realtors' tech accelerator.
+- Infrastructure architect: moved the company from its own servers and Java to AWS and Ruby, using Chef.
+- Back-end work on external API integrations and email.
 
 ### Senior Systems Engineer, Kohort · Burlington, VT and Brooklyn, NY · 2011 to 2012
 
