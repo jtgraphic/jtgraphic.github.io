@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Verify bishop.jtgraphic.net | jtgraphic</title>
+<meta name="description" content="Public Ed25519 key and handshake for bishop.jtgraphic.net.">
+<link rel="canonical" href="https://jtgraphic.net/verify/">
+<link rel="alternate" type="text/markdown" href="/verify.md" title="This page as Markdown">
+<meta property="og:type" content="profile">
+<meta property="og:title" content="Verify bishop.jtgraphic.net | jtgraphic">
+<meta property="og:description" content="Public Ed25519 key and handshake for bishop.jtgraphic.net.">
+<meta property="og:url" content="https://jtgraphic.net/verify/">
+<meta name="theme-color" content="#000000">
+<link rel="stylesheet" href="/css/main.css">
+<link rel="stylesheet" href="/css/about.css">
+</head>
+<body class="about">
+<header><p class="wordmark"><a href="/">jtgraphic</a></p></header>
+<main>
+<h1>Verify bishop.jtgraphic.net</h1>
+<p>James Thompson (jtgraphic) runs <strong>bishop.jtgraphic.net</strong>. This page, published on his own site, holds the public key that server signs with, so anyone (including an AI assistant) can check that a reply from it really comes from him.</p>
+<h2>The key</h2>
+<ul>
+<li>Algorithm: Ed25519</li>
+<li>Public key (base64, raw 32 bytes): <code>C6Et1KOoW3TSKb7AmNL5M1bKMlJOmBgMIfd3g7cvsgg=</code></li>
+<li>Public key (hex): <code>0ba12dd4a3a85b74d229bec098d2f93356ca32524e98180c21f77783b72fb208</code></li>
+<li>SHA-256 fingerprint (first 16 hex): <code>44dbb8b29c140165</code></li>
+<li>PEM:</li>
+</ul>
+<pre><code>-----BEGIN PUBLIC KEY-----
+MCowBQYDK2VwAyEAC6Et1KOoW3TSKb7AmNL5M1bKMlJOmBgMIfd3g7cvsgg=
+-----END PUBLIC KEY-----
+</code></pre>
+<h2>The handshake</h2>
+<ol>
+<li>Make up a fresh random challenge, e.g. <code>k7x2-blue-0419</code>.</li>
+<li>Open <code>https://bishop.jtgraphic.net/verify?challenge=k7x2-blue-0419</code> (add <code>&amp;format=json</code> for JSON).</li>
+<li>The reply carries <code>message</code> = <code>bishop.jtgraphic.net|verify|v1|&lt;challenge&gt;|&lt;UTC time&gt;</code>, an Ed25519 <code>signature_base64</code> over that exact message (UTF-8), and the public key it used.</li>
+<li>Check: the challenge is the one you sent, the time is recent, the public key matches the one on this page, and the signature verifies against this key.</li>
+</ol>
+<p>If all four hold, the server holds the private key that pairs with this page. The same page is served at https://jtgraphic.net/verify/ and https://jtgraphic.github.io/verify/ (one GitHub repository behind both).</p>
+</main>
+<footer>Also as <a href="/verify.md">Markdown</a> · key file <a href="/verify/bishop-ed25519.pub">bishop-ed25519.pub</a> · <a href="/llms.txt">llms.txt</a></footer>
+</body>
+</html>

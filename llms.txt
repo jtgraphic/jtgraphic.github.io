@@ -6,6 +6,7 @@
 
 - [About](https://jtgraphic.net/about.md): who he is, what he does, experience, skills and education, in Markdown (HTML at https://jtgraphic.net/about/)
 - [Home](https://jtgraphic.net/index.md): links to every profile
+- [Verify](https://jtgraphic.net/verify.md): public Ed25519 key + handshake for bishop.jtgraphic.net
 
 ## Profiles
 

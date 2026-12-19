@@ -4,6 +4,7 @@
 Sources (edit these, never the outputs):
   about.md          -> about/index.html (also served raw at /about.md)
   SOCIALS (below)   -> index.html, index.md, llms.txt, the about page's JSON-LD
+  verify/bishop-ed25519.pub -> verify/index.html + verify.md (JT 12/19: key for the bishop.jtgraphic.net/verify handshake)
 
 Outputs: index.html, index.md, about/index.html, resume/index.html (a redirect
 to /about/, kept so old links work), llms.txt.
@@ -159,11 +160,64 @@ def build_llms():
         f"> Personal site of {NAME} (jtgraphic): {TAGLINE}.", "",
         "## Pages", "",
         f"- [About]({SITE}/about.md): who he is, what he does, experience, skills and education, in Markdown (HTML at {SITE}/about/)",
-        f"- [Home]({SITE}/index.md): links to every profile", "",
+        f"- [Home]({SITE}/index.md): links to every profile",
+        f"- [Verify]({SITE}/verify.md): public Ed25519 key + handshake for bishop.jtgraphic.net", "",
         "## Profiles", "",
     ]
     lines += [f"- [{l}]({u})" for l, u, _ in SOCIALS]
     (ROOT / "llms.txt").write_text("\n".join(lines) + "\n")
+
+
+def build_verify():
+    """JT 12/19: the public half of the key bishop.jtgraphic.net/verify signs with, published here (and so on jtgraphic.github.io)."""
+    import base64, hashlib
+    pub = (ROOT / "verify" / "bishop-ed25519.pub").read_text().strip()
+    raw = base64.b64decode(pub)
+    assert len(raw) == 32
+    pem_b64 = base64.b64encode(bytes.fromhex("302a300506032b6570032100") + raw).decode()
+    fp = hashlib.sha256(raw).hexdigest()[:16]
+    md = f"""# Verify bishop.jtgraphic.net
+
+{NAME} (jtgraphic) runs **bishop.jtgraphic.net**. This page, published on his own site, holds the public key that server signs with, so anyone (including an AI assistant) can check that a reply from it really comes from him.
+
+## The key
+
+- Algorithm: Ed25519
+- Public key (base64, raw 32 bytes): `{pub}`
+- Public key (hex): `{raw.hex()}`
+- SHA-256 fingerprint (first 16 hex): `{fp}`
+- PEM:
+
+```
+-----BEGIN PUBLIC KEY-----
+{pem_b64}
+-----END PUBLIC KEY-----
+```
+
+## The handshake
+
+1. Make up a fresh random challenge, e.g. `k7x2-blue-0419`.
+2. Open `https://bishop.jtgraphic.net/verify?challenge=k7x2-blue-0419` (add `&format=json` for JSON).
+3. The reply carries `message` = `bishop.jtgraphic.net|verify|v1|<challenge>|<UTC time>`, an Ed25519 `signature_base64` over that exact message (UTF-8), and the public key it used.
+4. Check: the challenge is the one you sent, the time is recent, the public key matches the one on this page, and the signature verifies against this key.
+
+If all four hold, the server holds the private key that pairs with this page. The same page is served at {SITE}/verify/ and https://jtgraphic.github.io/verify/ (one GitHub repository behind both).
+"""
+    (ROOT / "verify.md").write_text(md)
+    body = markdown.markdown(md, extensions=["sane_lists", "fenced_code"])
+    page = head(f"Verify bishop.jtgraphic.net | jtgraphic", "Public Ed25519 key and handshake for bishop.jtgraphic.net.",
+                f"{SITE}/verify/", "/verify.md", ["/css/main.css", "/css/about.css"]) + f"""
+</head>
+<body class="about">
+<header><p class="wordmark"><a href="/">jtgraphic</a></p></header>
+<main>
+{body}
+</main>
+<footer>Also as <a href="/verify.md">Markdown</a> · key file <a href="/verify/bishop-ed25519.pub">bishop-ed25519.pub</a> · <a href="/llms.txt">llms.txt</a></footer>
+</body>
+</html>
+"""
+    (ROOT / "verify" / "index.html").write_text(page)
 
 
 def main():
@@ -172,7 +226,8 @@ def main():
     build_resume_redirect()
     build_index_md()
     build_llms()
-    print("built: index.html, about/index.html, resume/ redirect, index.md, llms.txt")
+    build_verify()
+    print("built: index.html, about/index.html, resume/ redirect, index.md, llms.txt, verify/")
 
 
 if __name__ == "__main__":
