@@ -54,7 +54,7 @@ AI agent development · Claude · Automation · API integration · Google Apps S
 
 ## Education
 
-**Johnson State College** · Johnson, VT · Bachelor's, Business Management, 2002 to 2007
+**Johnson State College** · Johnson, VT · B.A., Business (Marketing), 2002 to 2007
 Concentrations in programming, accounting, marketing and organizational behavior.
 
 ## Community
