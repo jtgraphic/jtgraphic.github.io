@@ -62,3 +62,7 @@ Concentrations in programming, accounting, marketing and organizational behavior
 - Owner of the Party People Discord server (about 2,800 members).
 - Streamed on Twitch as jtgraphic, 2016 to 2020.
 - Organized the Twitch Denver meetups for local streamers and creators (2017 to 2022).
+
+## Contact
+
+- Email: [inquiry@jtgraphic.net](mailto:inquiry@jtgraphic.net)

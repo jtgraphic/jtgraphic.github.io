@@ -40,6 +40,7 @@ SOCIALS = [
     ("YouTube", "https://www.youtube.com/@jtgraphic", "youtube.svg"),
     ("Twitch", "https://www.twitch.tv/jtgraphic", "twitch.svg"),
     ("Discord: Party People", "https://discord.gg/party", "discord.svg"),
+    ("Email: inquiry@jtgraphic.net", "mailto:inquiry@jtgraphic.net", "email.svg"),
 ]
 
 E = html.escape
@@ -66,7 +67,7 @@ def head(title, description, canonical, md_twin, css):
 
 def build_index():
     tiles = "\n".join(
-        f'  <li><a href="{u}" rel="me noopener" target="_blank" title="{E(l)}">'
+        f'  <li><a href="{u}"' + ('' if u.startswith("mailto:") else ' rel="me noopener" target="_blank"') + f' title="{E(l)}">'
         f'<img src="/images/{i}" alt="{E(l)}" width="138" height="138"></a></li>'
         for l, u, i in SOCIALS
     )
@@ -107,7 +108,8 @@ def build_about(md_text):
         "alumniOf": {"@type": "CollegeOrUniversity", "name": "Johnson State College"},
         "knowsAbout": ["AI agents", "Claude", "Automation", "API integration",
                        "Google Apps Script", "Node.js", "PHP", "Python", "AWS"],
-        "sameAs": [u for _, u, _ in SOCIALS],
+        "email": "mailto:inquiry@jtgraphic.net",
+        "sameAs": [u for _, u, _ in SOCIALS if u.startswith("http")],
     }
     page = head(
         f"About {NAME} | jtgraphic",

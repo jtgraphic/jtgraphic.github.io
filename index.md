@@ -13,3 +13,4 @@ James Thompson's home on the web: AI automation and integration engineer and six
 - [YouTube](https://www.youtube.com/@jtgraphic)
 - [Twitch](https://www.twitch.tv/jtgraphic)
 - [Discord: Party People](https://discord.gg/party)
+- [Email: inquiry@jtgraphic.net](mailto:inquiry@jtgraphic.net)
