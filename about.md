@@ -7,10 +7,10 @@ I build AI automations and API integrations that take routine work off a team's 
 
 ## What I do
 
-- **AI agents and automation.** I build and run Claude-based agent setups every day, with rules enforced by hooks, checks and human approval steps. Intake bots, inbox triage, document processing, approve-before-publish workflows.
+- **Web applications.** New builds and the care of existing ones, from five years running Grovehub on AWS to WordPress/PHP and Node.js fixes and framework upgrades, done on a branch with smoke tests and a short written report.
 - **Integrations.** Connecting the tools a team already pays for through their APIs: forms to databases, CRMs, Google Workspace, AWS.
 - **Google Workspace automation.** Apps Script tools on Sheets, Drive and Gmail: submission portals, trackers and dashboards with validation and live quality checks.
-- **Upgrades and fixes for existing web apps.** WordPress/PHP and Node.js fixes and framework upgrades, done on a branch with smoke tests and a short written report.
+- **AI agents and automation.** I build and run Claude-based agent setups every day, with rules enforced by hooks, checks and human approval steps. Intake bots, inbox triage, document processing, approve-before-publish workflows.
 
 ## Experience
 
