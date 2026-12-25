@@ -1,6 +1,6 @@
 # jtgraphic.net
 
-> Personal site of James Thompson (jtgraphic): AI automation and integration engineer and six-time founder.
+> Personal site of James Thompson (jtgraphic): software engineer and six-time founder.
 
 ## Pages
 

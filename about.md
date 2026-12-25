@@ -1,9 +1,9 @@
 # James Thompson
 
-**AI Automation & Integration Engineer** · Claude agents, Apps Script, APIs
+**Software Engineer & Six-Time Founder** · Web applications, integrations, automation
 Massachusetts, US · Eastern time · [jtgraphic.net](https://jtgraphic.net/) · [Upwork](https://www.upwork.com/freelancers/~012eb8dc64c1589c94) · [LinkedIn](https://www.linkedin.com/in/jtgraphic) · [GitHub](https://github.com/jtgraphic)
 
-I build AI automations and API integrations that take routine work off a team's plate, and I keep the web apps they already run healthy. Hands-on full-stack engineer and six-time founder with 20+ years of code: JavaScript/Node.js, PHP, Python, SQL and AWS. Clear scope, a written fixed price or estimate up front, and early warning if anything looks off.
+Hands-on full-stack engineer and six-time founder with 20+ years of code: JavaScript/Node.js, PHP, Python, SQL and AWS. I build and look after the web apps a business runs on, connect the tools a team already pays for, and take routine work off its plate, with AI where it helps. Clear scope, a written fixed price or estimate up front, and early warning if anything looks off.
 
 ## What I do
 
@@ -14,7 +14,7 @@ I build AI automations and API integrations that take routine work off a team's 
 
 ## Experience
 
-### Independent engineer, AI automation and integrations · 2026 to present
+### Independent engineer, web applications, integrations and automation · 2026 to present
 - Build and operate a multi-agent Claude system that runs real daily operations (mail triage, bookkeeping, scheduling, home automation) with hook-enforced rules and human approval before anything irreversible.
 - Take on automation, integration and web-app work for clients through Upwork.
 
@@ -50,7 +50,7 @@ I build AI automations and API integrations that take routine work off a team's 
 
 ## Skills
 
-AI agent development · Claude · Automation · API integration · Google Apps Script · Google Sheets · Google Workspace · JavaScript · Node.js · PHP · WordPress · Python · MySQL · Amazon Web Services · Web and software development · Project management · Startup consulting · Business strategy
+Web and software development · JavaScript · Node.js · PHP · WordPress · Python · MySQL · Amazon Web Services · API integration · Google Apps Script · Google Sheets · Google Workspace · Automation · AI agent development · Claude · Project management · Startup consulting · Business strategy
 
 ## Education
 

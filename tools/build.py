@@ -3,6 +3,8 @@
 
 Sources (edit these, never the outputs):
   about.md          -> about/index.html (also served raw at /about.md)
+  about.md also feeds the headline/tagline, description and skills used by
+                    index.html, index.md, llms.txt and the JSON-LD (one truth, JT 12/25)
   SOCIALS (below)   -> index.html, index.md, llms.txt, the about page's JSON-LD
   verify/bishop-ed25519.pub -> verify/index.html + verify.md (JT 12/19: key for the bishop.jtgraphic.net/verify handshake)
 
@@ -17,6 +19,7 @@ live at their own URLs.
 Run: python3 tools/build.py   (needs the 'markdown' package)
 """
 import html
+import re
 import json
 from datetime import date
 from pathlib import Path
@@ -26,7 +29,15 @@ import markdown
 ROOT = Path(__file__).resolve().parent.parent
 SITE = "https://jtgraphic.net"
 NAME = "James Thompson"
-TAGLINE = "AI automation and integration engineer and six-time founder"
+# One truth (JT 12/25): headline, tagline, description and skills are READ from about.md.
+_ABOUT = (ROOT / "about.md").read_text()
+_HEAD = re.search(r"^\*\*(.+?)\*\* · (.+)$", _ABOUT, re.M)
+JOB_TITLE = _HEAD.group(1)                      # "Software Engineer & Six-Time Founder"
+FOCUS = _HEAD.group(2)                          # "Web applications, integrations, automation"
+TAGLINE = JOB_TITLE.replace(" & ", " and ").lower()
+INTRO = [b for b in _ABOUT.split("\n\n") if b and not b.startswith(("#", "**")) and "\n" not in b.strip()][0]
+DESCRIPTION = INTRO.split(". ")[1].rstrip(".") + "."   # the "I build..." sentence
+SKILLS = [x.strip() for x in re.search(r"## Skills\n\n(.+)\n", _ABOUT).group(1).split("·")]
 
 # (label, url, icon file under images/)
 SOCIALS = [
@@ -102,18 +113,17 @@ def build_about(md_text):
         "@type": "Person",
         "name": NAME,
         "alternateName": "jtgraphic",
-        "jobTitle": "AI Automation & Integration Engineer",
+        "jobTitle": JOB_TITLE,
         "url": f"{SITE}/about/",
         "address": {"@type": "PostalAddress", "addressRegion": "MA", "addressCountry": "US"},
         "alumniOf": {"@type": "CollegeOrUniversity", "name": "Johnson State College"},
-        "knowsAbout": ["AI agents", "Claude", "Automation", "API integration",
-                       "Google Apps Script", "Node.js", "PHP", "Python", "AWS"],
+        "knowsAbout": SKILLS,
         "email": "mailto:inquiry@jtgraphic.net",
         "sameAs": [u for _, u, _ in SOCIALS if u.startswith("http")],
     }
     page = head(
         f"About {NAME} | jtgraphic",
-        f"{NAME}: {TAGLINE}. Claude agents, Apps Script, APIs, Node.js, PHP, Python, AWS.",
+        f"{NAME}: {TAGLINE}. {DESCRIPTION}",
         f"{SITE}/about/", "/about.md", ["/css/main.css", "/css/about.css"],
     ) + f"""
 <script type="application/ld+json">
